@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Project specifics
+temp/
+output/
+assets/voices/*.wav
+assets/bg_video/*.mp4
+!assets/voices/.gitkeep
+!assets/bg_video/.gitkeep
+!assets/overlays/.gitkeep
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/

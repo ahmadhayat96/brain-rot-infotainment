@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doodle2 - AI Video Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blob shape1"></div>
+    <div class="blob shape2"></div>
+    
+    <div class="glass-container">
+        <header>
+            <h1>Doodle<span class="gradient-text">2</span></h1>
+            <p>AI Automated Video Production Engine</p>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="studio">Studio</button>
+                <button class="tab-btn" data-tab="library">Library</button>
+            </div>
+        </header>
+
+        <!-- Studio View -->
+        <div id="studio-tab" class="tab-content active">
+            <form id="generator-form">
+            <div class="form-grid">
+                <!-- Notebook Content -->
+                <div class="input-group">
+                    <label for="notebook">Notebook Content Source</label>
+                    <select id="notebook" name="notebook">
+                        <option value="0b64d653-0965-4762-8103-6248e7f1c056">The Iran Trap: Geopolitics</option>
+                        <option value="ef51e9bc-6628-417f-8c30-6e569ae19284">Neuroscience of Discipline</option>
+                        <option value="62effe97-4764-4854-9b50-7a9589de759a">music</option>
+                    </select>
+                </div>
+
+                <!-- Voice Selection -->
+                <div class="input-group">
+                    <label for="voice">Voice Model</label>
+                    <select id="voice" name="voice">
+                        <option value="peter_griffin">Peter Griffin (Loaded)</option>
+                        <option value="spongebob" disabled>SpongeBob (Coming Soon)</option>
+                        <option value="morgan_freeman" disabled>Morgan Freeman (Coming Soon)</option>
+                    </select>
+                </div>
+
+                <!-- Background Video -->
+                <div class="input-group">
+                    <label for="bg_video">Background Gameplay</label>
+                    <select id="bg_video" name="bg_video">
+                        <option value="">Loading videos...</option>
+                    </select>
+                </div>
+
+                <!-- Subtitle Style -->
+                <div class="input-group">
+                    <label for="subtitle_style">Subtitle Style</label>
+                    <select id="subtitle_style" name="subtitle_style">
+                        <option value="Arial-Bold">Arial Bold / Yellow</option>
+                        <option value="Impact">Impact / White</option>
+                        <option value="Comic Sans MS">Comic Sans / Red</option>
+                    </select>
+                </div>
+
+                <!-- Time Limit -->
+                <div class="input-group full-width">
+                    <label for="time_limit" class="slider-label">
+                        Time Limit: <span id="time-val">60</span> seconds
+                    </label>
+                    <input type="range" id="time_limit" name="time_limit" min="30" max="180" value="60">
+                </div>
+
+                <!-- Center Image Upload -->
+                <div class="input-group full-width">
+                    <label for="center_image">Center Screen Image (Optional)</label>
+                    <div class="file-upload">
+                        <input type="file" id="center_image" name="center_image" accept="image/png, image/jpeg">
+                        <span class="file-custom">Choose a file or drag it here...</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="glow-button" id="submit-btn">
+                <span>Start Production</span>
+            </button>
+        </form>
+
+            <div id="status-panel" class="hidden">
+                <h3 id="status-title">Generating Video...</h3>
+                <p id="status-desc">Please wait while the AI models process your request.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Library View -->
+        <div id="library-tab" class="tab-content">
+            <h2 style="margin-bottom: 20px;">Prepared Clips & Outputs</h2>
+            <div id="video-gallery" class="video-grid">
+                <p>Loading library...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
